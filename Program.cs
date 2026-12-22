@@ -6,8 +6,11 @@ class Program
     // Пример: 95, 93, 90, 97, 100, 97 → 95,33…
     static double Average(TeamResult t)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        if (t.Days.Length == 0) return 0;
+        int sum = 0;
+        foreach (int score in t.Days)
+            sum += score;
+        return (double)sum / t.Days.Length;
     }
 
     // 2) Отсортируйте массив teams прямо на месте: по убыванию среднего балла (Average),
@@ -15,7 +18,18 @@ class Program
     //    Сортировку напишите сами (например, пузырьком); Array.Sort и LINQ не используйте.
     static void SortByAverage(TeamResult[] teams)
     {
-        // TODO: напишите решение здесь
+        for (int pass = 0; pass < teams.Length - 1; pass++)
+            for (int i = 0; i < teams.Length - 1 - pass; i++)
+            {
+                double left = Average(teams[i]);
+                double right = Average(teams[i + 1]);
+                if (left < right || (left == right && teams[i].Team > teams[i + 1].Team))
+                {
+                    TeamResult temp = teams[i];
+                    teams[i] = teams[i + 1];
+                    teams[i + 1] = temp;
+                }
+            }
     }
 
     // 3) Места в рейтинге для уже отсортированного массива: places[i] — место команды teams[i].
@@ -24,8 +38,13 @@ class Program
     // Пример: средние 95, 90, 90, 85 → места 1, 2, 2, 4
     static int[] Places(TeamResult[] teams)
     {
-        // TODO: напишите решение здесь
-        return new int[0];
+        int[] places = new int[teams.Length];
+        for (int i = 0; i < teams.Length; i++)
+        {
+            if (i > 0 && Average(teams[i]) == Average(teams[i - 1])) places[i] = places[i - 1];
+            else places[i] = i + 1;
+        }
+        return places;
     }
 
     static void Main()
